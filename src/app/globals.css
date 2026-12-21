@@ -1,0 +1,683 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * OBSIDIAN & CHAMPAGNE DESIGN SYSTEM (v3.0) — CandyXen Quest
+ * Default: Pure Pitch-Black #000000 Cinematic Agency Edition
+ * Alternate: High-Contrast Gallery Light #FAFAFA
+ * ============================================================================ */
+:root {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-2: #f2f2f0;
+  --surface-3: #e7e5e0;
+  --border: rgba(0, 0, 0, 0.09);
+  --border-strong: rgba(0, 0, 0, 0.2);
+  --text: #0a0a0a;
+  --text-muted: #52525b;
+  --text-subtle: #71717a;
+
+  --accent: #8f6b29;
+  --accent-hover: #75561e;
+  --accent-soft: rgba(143, 107, 41, 0.09);
+  --accent-fg: #ffffff;
+  --accent-text: #7c5c20;
+  --accent-border: rgba(143, 107, 41, 0.28);
+  --accent-glow: rgba(143, 107, 41, 0.14);
+
+  --brand-coral: #d84a32;
+  --good: #047857;
+  --gold: #8f6b29;
+  --danger: #dc2626;
+
+  --card-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.03),
+    0 8px 24px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  --bg: #000000;
+  --surface: #09090b;
+  --surface-2: #111113;
+  --surface-3: #18181b;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #f5f5f7;
+  --text-muted: #a1a1aa;
+  --text-subtle: #71717a;
+
+  --accent: #e5c17b;
+  --accent-hover: #f0d294;
+  --accent-soft: rgba(229, 193, 123, 0.11);
+  --accent-fg: #000000;
+  --accent-text: #e5c17b;
+  --accent-border: rgba(229, 193, 123, 0.3);
+  --accent-glow: rgba(229, 193, 123, 0.18);
+
+  --brand-coral: #d84a32;
+  --good: #10b981;
+  --gold: #e5c17b;
+  --danger: #f43f5e;
+
+  --card-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 20px 50px rgba(0, 0, 0, 0.72);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+
+  --color-coral: var(--brand-coral);
+  --color-good: var(--good);
+  --color-gold: var(--gold);
+  --color-danger: var(--danger);
+
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-text: var(--accent-text);
+  --color-accent-border: var(--accent-border);
+  --color-accent-glow: var(--accent-glow);
+
+  --font-display: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ============================================================================
+ * Base & Typography Foundations
+ * ============================================================================ */
+html,
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: clip;
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+body {
+  font-family: "Manrope Variable", system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+  scroll-margin-top: 5.5rem;
+}
+
+::selection {
+  background-color: rgba(229, 193, 123, 0.25);
+  color: var(--text);
+}
+
+input,
+textarea,
+select {
+  caret-color: var(--accent-text);
+}
+
+select {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Status Dot Indicators
+ * ============================================================================ */
+.status-dot {
+  display: inline-block;
+  height: 6px;
+  width: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.status-dot-good {
+  background-color: var(--good);
+}
+
+.status-dot-coral {
+  background-color: var(--gold);
+}
+
+.status-dot-amber {
+  background-color: var(--gold);
+}
+
+@keyframes statusPulseRing {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.status-dot-live {
+  position: relative;
+}
+
+.status-dot-live::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: inherit;
+  animation: statusPulseRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+/* ============================================================================
+ * Cinematic 3D Float & Volumetric Halo Animations
+ * ============================================================================ */
+@keyframes obsidianFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) scale(1.018);
+  }
+}
+
+@keyframes obsidianPulseGlow {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.05);
+  }
+}
+
+.obsidian-float {
+  animation: obsidianFloat 7.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.obsidian-glow-pulse {
+  animation: obsidianPulseGlow 6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.obsidian-mask-radial {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    black 54%,
+    transparent 78%
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    black 54%,
+    transparent 78%
+  );
+}
+
+/* ============================================================================
+ * Obsidian Architectural Surfaces & Spotlight Rim
+ * ============================================================================ */
+.studio-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 28px 28px;
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 44%,
+    black 22%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 44%,
+    black 22%,
+    transparent 100%
+  );
+}
+
+.dark .studio-dot-grid {
+  background-image: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.06) 1px,
+    transparent 1px
+  );
+}
+
+.studio-hero-glow {
+  background-image:
+    radial-gradient(
+      ellipse 46% 38% at 50% 34%,
+      rgba(143, 107, 41, 0.06),
+      transparent 72%
+    );
+}
+
+.dark .studio-hero-glow {
+  background-image:
+    radial-gradient(
+      ellipse 42% 38% at 50% 36%,
+      rgba(16, 185, 129, 0.075),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 54% 44% at 50% 24%,
+      rgba(229, 193, 123, 0.07),
+      transparent 72%
+    );
+}
+
+.nav-dock {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background-color: color-mix(in srgb, var(--surface-2) 86%, transparent);
+  padding: 4px;
+}
+
+.bento-visual-chip {
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface-2);
+}
+
+.ink-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--card-shadow);
+}
+
+.ink-card-subtle {
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 0.875rem;
+}
+
+.sculpt-card {
+  position: relative;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+.sculpt-card[data-tilting="true"] {
+  transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  will-change: transform;
+}
+
+.sculpt-card:hover {
+  border-color: var(--border-strong);
+}
+
+.sculpt-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  opacity: var(--sheen, 0);
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(143, 107, 41, 0.34),
+    rgba(0, 0, 0, 0.08) 48%,
+    transparent 74%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.dark .sculpt-card::before {
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(229, 193, 123, 0.42),
+    rgba(16, 185, 129, 0.16) 48%,
+    transparent 76%
+  );
+}
+
+.sculpt-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--sheen, 0);
+  transition: opacity 220ms ease;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(0, 0, 0, 0.03),
+    transparent 65%
+  );
+}
+
+.dark .sculpt-card::after {
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(229, 193, 123, 0.055),
+    transparent 65%
+  );
+}
+
+.sculpt-layer-float,
+.sculpt-layer-peak {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================================
+ * Tactile Button Actions (NO background-color transition — prevents Chrome lag!)
+ * ============================================================================ */
+@layer components {
+  .ink-btn-primary {
+    position: relative;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--accent);
+    color: var(--accent-fg);
+    border: 1px solid transparent;
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 150ms ease;
+  }
+
+  .ink-btn-primary::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      110deg,
+      transparent 28%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 72%
+    );
+    transform: translateX(-115%);
+    transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ink-btn-primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    transform: translateY(-1px);
+  }
+
+  .ink-btn-primary:hover:not(:disabled)::before {
+    transform: translateX(115%);
+  }
+
+  .ink-btn-primary:active:not(:disabled) {
+    transform: scale(0.975) translateY(0.5px);
+  }
+
+  .ink-btn-primary:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .ink-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border-strong);
+    background-color: var(--surface);
+    color: var(--text);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms ease;
+  }
+
+  .ink-btn-secondary:hover:not(:disabled) {
+    background-color: var(--surface-2);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--border-strong));
+    transform: translateY(-1px);
+  }
+
+  .ink-btn-secondary:active:not(:disabled) {
+    transform: scale(0.975) translateY(0.5px);
+  }
+
+  .ink-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    background-color: transparent;
+    color: var(--text);
+    transition:
+      transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 150ms ease;
+  }
+
+  .ink-btn-ghost:hover:not(:disabled) {
+    background-color: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+
+  .ink-btn-ghost:active:not(:disabled) {
+    transform: scale(0.975) translateY(0.5px);
+  }
+
+  .ink-arrow {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ink-btn-primary:hover:not(:disabled) .ink-arrow,
+  .ink-btn-secondary:hover:not(:disabled) .ink-arrow,
+  .ink-btn-ghost:hover:not(:disabled) .ink-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.ink-input {
+  min-height: 42px;
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface-2);
+  padding: 0.5rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--text);
+  transition: border-color 150ms ease;
+}
+
+.ink-input::placeholder {
+  color: var(--text-subtle);
+}
+
+.ink-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+/* ============================================================================
+ * Native Top-Layer Modal + Gentle 3D Entrance
+ * ============================================================================ */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: calc(100dvh - 2rem);
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  padding: 0;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(8px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+@keyframes studioDialogEnter {
+  from {
+    opacity: 0;
+    transform: perspective(1200px) rotateX(4deg) scale(0.965) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) scale(1) translateY(0);
+  }
+}
+
+.studio-modal-panel {
+  animation: studioDialogEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * Minimalist Reward Burst Keyframes
+ * ============================================================================ */
+@keyframes inkBurstShard {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(0.95);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%)
+      translate3d(var(--dx, 0px), var(--dy, -52px), 0)
+      rotateX(var(--rx, 160deg))
+      rotateY(var(--ry, 200deg))
+      rotateZ(var(--rz, 120deg))
+      scale(var(--scale, 0.2));
+  }
+}
+
+.ink-burst-shard {
+  position: fixed;
+  pointer-events: none;
+  animation: inkBurstShard 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes inkBurstWave {
+  0% {
+    opacity: 0.75;
+    transform: translate(-50%, -50%) perspective(720px) rotateX(56deg) scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) perspective(720px) rotateX(56deg) scale(2.4);
+  }
+}
+
+.ink-burst-wave {
+  position: fixed;
+  pointer-events: none;
+  border-radius: 9999px;
+  animation: inkBurstWave 620ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes inkBurstLabel {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.88);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -92%) scale(1.03);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -205%) scale(0.96);
+  }
+}
+
+.ink-burst-label {
+  position: fixed;
+  pointer-events: none;
+  animation: inkBurstLabel 860ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sculpt-card,
+  .ink-btn-primary,
+  .ink-btn-secondary,
+  .ink-btn-ghost,
+  .ink-arrow {
+    transition-duration: 0.01ms !important;
+  }
+
+  .ink-btn-primary::before,
+  .status-dot-live::after {
+    display: none;
+    animation: none;
+  }
+
+  .obsidian-float,
+  .obsidian-glow-pulse,
+  .studio-modal-panel {
+    animation: none;
+  }
+}
